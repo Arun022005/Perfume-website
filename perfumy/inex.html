@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header" id="home">
+        <nav>
+            <h1>🌸 Perfumy</h1>
+            <ul>
+                <li><a href="#home">Home</a> |</li>
+                <li><a href="#products">Products</a> |</li>
+                <li><a href="#about">About Us</a> |</li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="searchbar">
+        <input placeholder="Search your fragrance...">
+    </div>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="box"> 
+            <img src="images/perfume1.jpg" alt="Miss Dior" class="zoom-img">
+            <p>Miss Dior Eau de Toilette, a timeless fragrance blending floral freshness and elegance, perfect for modern women embracing sophistication.</p>
+            <button class="buy-btn">Buy Now</button>
+        </div>
+        <div class="box"> 
+            <img src="images/perfume2.jpg" alt="Bleu de Chanel" class="zoom-img">
+            <p>Bleu de Chanel Eau de Parfum, a bold fragrance with woody-aromatic notes, embodying sophistication, confidence, and timeless masculine elegance.</p>
+            <button class="buy-btn">Buy Now</button>
+        </div>
+        <div class="box"> 
+            <img src="images/perfume3.jpg" alt="Vera Wang" class="zoom-img">
+            <p>Vera Wang for Men, a sophisticated blend of warm spice and subtle wood notes, perfect for confident, modern men seeking elegance.</p>
+            <button class="buy-btn">Buy Now</button>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <h1>About Us</h1>
+        <p>
+            Welcome to our colorful world of elegance and timeless beauty. Perfume is not just fragrance—it is art, identity, and memory. 
+            We curate the finest perfumes from global icons and unique blends, ensuring each scent tells its own story. 
+            Whether you prefer floral freshness, bold woody aromas, or sophisticated blends, discover your signature scent with us. 
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h3>Contact Us</h3>
+        <p>📞 +91 9345141792</p>
+        <p>📧 arunsanjith199@gmail.com</p>
+        <p>🏠 21st Cross Street, near Corporation Park, Goripalayam, Madurai – 625002</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Perfumy | All Rights Reserved</p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox">
+        <span id="close">&times;</span>
+        <img id="lightbox-img">
+    </div>
+
+    <!-- Script -->
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute("href")).scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+
+        // Lightbox (image preview)
+        const images = document.querySelectorAll(".zoom-img");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const close = document.getElementById("close");
+
+        images.forEach(img => {
+            img.addEventListener("click", () => {
+                lightbox.style.display = "flex";
+                lightboxImg.src = img.src;
+            });
+        });
+
+        close.addEventListener("click", () => {
+            lightbox.style.display = "none";
+        });
+
+        lightbox.addEventListener("click", (e) => {
+            if (e.target !== lightboxImg) {
+                lightbox.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

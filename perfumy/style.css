@@ -1,0 +1,189 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navigation */
+nav {
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    color: white;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    font-size: 26px;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #ffe6e6;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.2s;
+}
+
+nav ul li a:hover {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Search Bar */
+.searchbar {
+    margin: 40px;
+    text-align: center;
+}
+
+.searchbar input {
+    padding: 15px;
+    width: 60%;
+    border: 2px solid #ff416c;
+    border-radius: 25px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.searchbar input:focus {
+    border-color: #ff4b2b;
+    box-shadow: 0 0 10px rgba(255, 65, 108, 0.7);
+}
+
+/* Products */
+.products {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 30px;
+    background: linear-gradient(180deg, #fff5f7, #ffe6eb);
+}
+
+.box {
+    width: 300px;
+    text-align: center;
+    font-family: sans-serif;
+    padding: 20px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box img {
+    height: 300px;
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover; /* ensures same alignment */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.box img:hover {
+    transform: scale(1.05);
+}
+
+/* Buy Button */
+.buy-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s;
+}
+
+.buy-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+}
+
+/* About */
+.about {
+    text-align: center;
+    padding: 50px 20px;
+    font-family: sans-serif;
+    background: linear-gradient(180deg, #ffe6eb, #fff);
+    line-height: 1.8;
+}
+
+/* Contact */
+.contact {
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    color: white;
+    text-align: center;
+    padding: 40px;
+    font-family: sans-serif;
+}
+
+.contact p {
+    margin: 10px 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #222;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Lightbox */
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+#close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .products {
+        flex-direction: column;
+        align-items: center;
+    }
+    .searchbar input {
+        width: 90%;
+    }
+}
